@@ -1,12 +1,15 @@
 import express from "express";
 import http from "http";
-
+import { fileURLToPath } from "url";
+import { dirname, join } from "path";
 const app = express();
 
 const server = http.createServer(app);
 
+const __dirname = dirname(fileURLToPath(import.meta.url));
 app.get("/", (req, res) => {
-    res.send("<h1> hello world </h1>");
+    res.sendFile(join(__dirname, "index.html")); // res.sendFile(...) tells Express to read that file and send its content to the browser when someone visits http://localhost:3000/.
+    // join(__dirname, 'index.html') safely combines the folder path with the filename, resulting in the full path to index.html (e.g., /Users/yourname/project/index.html).
 })
 
 app.listen(3000, () => {
