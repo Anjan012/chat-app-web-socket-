@@ -64,14 +64,30 @@
 
     <script src="/socket.io/socket.io.js"></script>
     <script>
-      console.log("Socket.Io script loaded?", typeof io);
+      // console.log("Socket.Io script loaded?", typeof io);
 
-      if(typeof io === 'function') {
-        const socket = io();
-        console.log("Connected!", socket.id);
-      }else {
-        console.log("io is not defined - check the network tab!");
-      }
+      // if(typeof io === 'function') {
+      //   const socket = io();
+      //   console.log("Connected!", socket.id);
+      // }else {
+      //   console.log("io is not defined - check the network tab!");
+      // }
+
+
+      const socket = io(); // io() is the function provided by the Socket.IO client library
+
+      const form = document.getElementById('form');
+      const input = document.getElementById("input");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if(input.value) {
+          socket.emit('chat-message', input.value);
+          input.value = "";
+        }
+      });
+
+
     </script>
   </body>
 </html>

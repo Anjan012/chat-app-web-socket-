@@ -16,9 +16,10 @@ app.get("/", (req, res) => {
 
 io.on("connection", (socket) => { // When a new client (browser) connects to your Socket.IO server, Socket.IO creates a unique socket object for that specific connection. This object represents one individual user/client.
     console.log("a new user connceted");
-    socket.on('disconnect', () => {
-        console.log("user disconnected");
-    })
+
+    socket.on("chat-message", (msg) => {
+        console.log("message: " + msg);
+    });
 })
 
 server.listen(3000, () => {
