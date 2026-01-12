@@ -16,8 +16,11 @@ app.get("/", (req, res) => {
 
 io.on("connection", (socket) => { // When a new client (browser) connects to your Socket.IO server, Socket.IO creates a unique socket object for that specific connection. This object represents one individual user/client.
     console.log("a new user connceted");
+    socket.on('disconnect', () => {
+        console.log("user disconnected");
+    })
 })
 
-app.listen(3000, () => {
+server.listen(3000, () => {
     console.log(`Server is running at port 3000`);
 })
