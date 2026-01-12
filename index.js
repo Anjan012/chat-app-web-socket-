@@ -18,7 +18,8 @@ io.on("connection", (socket) => { // When a new client (browser) connects to you
     console.log("a new user connceted");
 
     socket.on("chat-message", (msg) => {
-        console.log("message: " + msg);
+        io.emit('chat-message', msg);
+        // console.log("message: " + msg);
     });
 })
 

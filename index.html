@@ -34,7 +34,7 @@
         outline: none;
       }
       #form > button {
-        background: #333;
+        background: #2587ff;
         border: none;
         padding: 0 1rem;
         margin: 0.25rem;
@@ -52,7 +52,8 @@
         padding: 0.5rem 1rem;
       }
       #messages > li:nth-child(odd) {
-        background: #efefef;
+        background: #2587ff;
+        color: white;
       }
     </style>
   </head>
@@ -78,6 +79,7 @@
 
       const form = document.getElementById('form');
       const input = document.getElementById("input");
+      const messages = document.getElementById('messages');
 
       form.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -86,6 +88,13 @@
           input.value = "";
         }
       });
+
+      socket.on('chat-message', (msg) => {
+        const item = document.createElement('li');
+        item.textContent = msg;
+        messages.appendChild(item);
+        window.scrollTo(0, document.body.scrollHeight);
+      })
 
 
     </script>
